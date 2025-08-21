@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f6d365, #fda085);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 30px;
+      border: solid 1px #ccc;
+      width: 360px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #ff6f61;
+    }
+
+    label {
+      display: block;
+      font-size: 15px;
+      margin-top: 1rem;
+      font-weight: 550;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 10px;
+      border: solid 1px #ffb88c;
+      margin-top: 5px;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      margin-top: 3px;
+      border: none;
+      background-color: #ffe0c3;
+      font-size: 0.9rem;
+      border-radius: 15px;
+      padding: 0.3rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .progress-section {
+      margin-top: 1.5rem;
+    }
+
+    .progress-bar {
+      background: #eee;
+      border-radius: 10px;
+      width: 100%;
+      height: 20px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(to right, #ff6f61, #ff9966);
+      transition: width 0.4s ease-in-out;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+
+    .checklist li {
+      margin-bottom: 0.5rem;
+    }
+
+    .checklist span {
+      font-weight: bold;
+      margin-right: 5px;
+    }
+
+    .Submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      height: 40px;
+      color: white;
+      background-color: #ff6f61;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .Submit-btn:hover {
+      background-color: #ff4c3b;
+    }
+
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 1rem;
+      }
+
+      input, .submit-btn {
+        font-size: 1rem;
+      }
+
+      .toggle-btn {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Registration</h2>
+    <form action="#" id="form">
+      <label>Full Name</label>
+      <input type="text" id="name" placeholder="Name" required />
+
+      <label>Email</label>
+      <input type="email" id="email" placeholder="example@ff.com" required />
+
+      <label>Password</label>
+      <div class="password-wrap">
+        <input type="password" id="pass" placeholder="..........." required />
+        <button type="button" class="toggle-btn" onclick="togglePassword('pass', this)">Show</button>
+      </div>
+
+      <label>Confirm Password</label>
+      <div class="password-wrap">
+        <input type="password" id="conpass" placeholder="..........." required />
+        <button type="button" class="toggle-btn" onclick="togglePassword('conpass', this)">Show</button>
+      </div>
+
+      <div class="progress-section">
+        <label>Progress Status</label>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressfill"></div>
+        </div>
+      </div>
+
+      <ul class="checklist">
+        <li><span id="checkName">✘</span>Name is filled</li>
+        <li><span id="checkEmail">✘</span>Valid Email</li>
+        <li><span id="checkPassword">✘</span>Password is strong</li>
+        <li><span id="checkMatch">✘</span>Passwords match</li>
+      </ul>
+
+      <button type="submit" class="Submit-btn">Create Account</button>
+    </form>
+  </div>
+
+  <script>
+    function togglePassword(id, btn) {
+      const input = document.getElementById(id);
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      btn.textContent = isHidden ? "Hide" : "Show";
+    }
+
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const password = document.getElementById('pass');
+    const confirmpass = document.getElementById('conpass');
+    const progressbar = document.getElementById('progressfill');
+
+    const checkname = document.getElementById('checkName');
+    const checkemail = document.getElementById('checkEmail');
+    const checkPassword = document.getElementById('checkPassword');
+    const checkMatch = document.getElementById('checkMatch');
+
+    function validation() {
+      let score = 0;
+
+      // Name validation
+      if (name.value.trim().length > 0) {
+        checkname.textContent = '✔';
+        checkname.style.color = 'green';
+        score += 25;
+      } else {
+        checkname.textContent = '✘';
+        checkname.style.color = 'red';
+      }
+
+      // Email validation
+      const emailpattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (emailpattern.test(email.value)) {
+        checkemail.textContent = '✔';
+        checkemail.style.color = 'green';
+        score += 25;
+      } else {
+        checkemail.textContent = '✘';
+        checkemail.style.color = 'red';
+      }
+
+      // Password strength
+      if (password.value.length > 6) {
+        checkPassword.textContent = '✔';
+        checkPassword.style.color = 'green';
+        score += 25;
+      } else {
+        checkPassword.textContent = '✘';
+        checkPassword.style.color = 'red';
+      }
+
+      // Password match
+      if (password.value === confirmpass.value && password.value.length > 6) {
+        checkMatch.textContent = '✔';
+        checkMatch.style.color = 'green';
+        score += 25;
+      } else {
+        checkMatch.textContent = '✘';
+        checkMatch.style.color = 'red';
+      }
+
+      // Update progress bar
+      progressbar.style.width = score + '%';
+    }
+
+    name.addEventListener('input', validation);
+    email.addEventListener('input', validation);
+    password.addEventListener('input', validation);
+    confirmpass.addEventListener('input', validation);
+
+    document.getElementById('form').addEventListener('submit', function (e){
+        e.preventDefault();
+        alert("form submitted succesfully");
+        this.reset();
+
+        checkname.textContent = '✘';
+      checkname.style.color = 'red';
+      checkemail.textContent = '✘';
+      checkemail.style.color = 'red';
+      checkPassword.textContent = '✘';
+      checkPassword.style.color = 'red';
+      checkMatch.textContent = '✘';
+      checkMatch.style.color = 'red';
+
+      progressbar.style.width = '0%';
+
+    });
+
+  </script>
+</body>
+</html>
